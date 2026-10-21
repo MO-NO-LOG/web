@@ -13,7 +13,6 @@ const DEFAULT_PROFILE_IMAGE = "images/default-user.png";
 const REVIEW_FOCUS_CLASS = "review-target";
 const REVIEW_FOCUS_ACTIVE_CLASS = "review-target-active";
 
-
 let currentViewerProfileImage = DEFAULT_PROFILE_IMAGE;
 let pendingFocusReviewId = 0;
 const profileImageCacheByNickname = new Map();

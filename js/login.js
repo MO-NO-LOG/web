@@ -3,12 +3,12 @@ const ACCESS_TOKEN_KEY = "access_token";
 
 // 쿠키 → localStorage 전환 (카카오 로그인 직후 리다이렉트 시)
 (function moveTokenFromCookie() {
-    if (localStorage.getItem(ACCESS_TOKEN_KEY)) return;
-    const match = document.cookie.match(/(?:^|; )oauth_access_token=([^;]*)/);
-    if (match) {
-        localStorage.setItem(ACCESS_TOKEN_KEY, decodeURIComponent(match[1]));
-        document.cookie = "oauth_access_token=; max-age=0; path=/";
-    }
+  if (localStorage.getItem(ACCESS_TOKEN_KEY)) return;
+  const match = document.cookie.match(/(?:^|; )oauth_access_token=([^;]*)/);
+  if (match) {
+    localStorage.setItem(ACCESS_TOKEN_KEY, decodeURIComponent(match[1]));
+    document.cookie = "oauth_access_token=; max-age=0; path=/";
+  }
 })();
 
 // 이미 로그인된 경우 메인으로 이동

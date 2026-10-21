@@ -103,7 +103,10 @@ async function uploadProfileImage(file) {
 
   if (!response.ok) {
     throw new Error(
-      await window.readErrorMessage(response, "프로필 이미지 업로드에 실패했습니다."),
+      await window.readErrorMessage(
+        response,
+        "프로필 이미지 업로드에 실패했습니다.",
+      ),
     );
   }
 
@@ -125,7 +128,10 @@ async function deleteProfileImage() {
 
   if (!response.ok) {
     throw new Error(
-      await window.readErrorMessage(response, "프로필 이미지 삭제에 실패했습니다."),
+      await window.readErrorMessage(
+        response,
+        "프로필 이미지 삭제에 실패했습니다.",
+      ),
     );
   }
 

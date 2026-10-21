@@ -8,7 +8,5 @@ document.querySelectorAll(".slider-track").forEach((track) => {
   const ordered = images.slice(startIdx).concat(images.slice(0, startIdx));
   // duplicate for seamless loop
   const sequence = ordered.concat(ordered);
-  track.innerHTML = sequence
-    .map((src) => `<img src="${src}" alt="">`)
-    .join("");
+  track.innerHTML = sequence.map((src) => `<img src="${src}" alt="">`).join("");
 });

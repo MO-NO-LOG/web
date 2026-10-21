@@ -168,7 +168,10 @@ function fillProfile(user, profile) {
   if (joinedDaysEl) {
     const joinedAt = profile.joinedAt || user.created_at;
     const days = joinedAt
-      ? Math.max(1, Math.floor((Date.now() - new Date(joinedAt).getTime()) / 86400000))
+      ? Math.max(
+          1,
+          Math.floor((Date.now() - new Date(joinedAt).getTime()) / 86400000),
+        )
       : 0;
     joinedDaysEl.textContent = `${days} 일`;
   }

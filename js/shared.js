@@ -116,11 +116,16 @@
     return csrfTokenCache;
   };
 
-  window.readErrorMessage = async function readErrorMessage(response, fallback) {
+  window.readErrorMessage = async function readErrorMessage(
+    response,
+    fallback,
+  ) {
     try {
       var data = await response.json();
-      if (typeof data.message === "string" && data.message.trim()) return data.message.trim();
-      if (typeof data.detail === "string" && data.detail.trim()) return data.detail.trim();
+      if (typeof data.message === "string" && data.message.trim())
+        return data.message.trim();
+      if (typeof data.detail === "string" && data.detail.trim())
+        return data.detail.trim();
     } catch {}
     return fallback;
   };

@@ -103,9 +103,12 @@ async function api(path, options = {}) {
 function adminTableState(bodyId, colspan, { loading, error, empty }) {
   const body = document.getElementById(bodyId);
   if (!body) return;
-  if (loading) body.innerHTML = `<tr class="admin-loading-row"><td colspan="${colspan}">불러오는 중…</td></tr>`;
-  else if (error) body.innerHTML = `<tr class="admin-empty-row"><td colspan="${colspan}">${escapeHtml(error)}</td></tr>`;
-  else if (empty) body.innerHTML = `<tr class="admin-empty-row"><td colspan="${colspan}">${escapeHtml(empty)}</td></tr>`;
+  if (loading)
+    body.innerHTML = `<tr class="admin-loading-row"><td colspan="${colspan}">불러오는 중…</td></tr>`;
+  else if (error)
+    body.innerHTML = `<tr class="admin-empty-row"><td colspan="${colspan}">${escapeHtml(error)}</td></tr>`;
+  else if (empty)
+    body.innerHTML = `<tr class="admin-empty-row"><td colspan="${colspan}">${escapeHtml(empty)}</td></tr>`;
 }
 
 function ratingBadge(rating) {
@@ -264,7 +267,9 @@ function renderRecentReviews(reviews) {
 async function loadUsers() {
   adminTableState("usersBody", 7, { loading: true });
   try {
-    const data = await api(`/api/admin/users?page=${state.users.page}&size=${PAGE_SIZE}`);
+    const data = await api(
+      `/api/admin/users?page=${state.users.page}&size=${PAGE_SIZE}`,
+    );
     state.users.data = data;
     renderUsers(data);
   } catch (err) {
@@ -278,7 +283,9 @@ function renderUsers(users) {
     empty: users.length ? null : "사용자가 없습니다.",
   });
   if (!users.length) {
-    renderPagination("usersPagination", state.users.page, 0, loadUsers, (p) => { state.users.page = p; });
+    renderPagination("usersPagination", state.users.page, 0, loadUsers, (p) => {
+      state.users.page = p;
+    });
     return;
   }
   const body = document.getElementById("usersBody");
@@ -308,12 +315,24 @@ function renderUsers(users) {
     .join("");
 
   body.querySelectorAll("[data-edit-user]").forEach((btn) => {
-    btn.addEventListener("click", () => openUserModal(Number(btn.dataset.editUser)));
+    btn.addEventListener("click", () =>
+      openUserModal(Number(btn.dataset.editUser)),
+    );
   });
   body.querySelectorAll("[data-del-user]").forEach((btn) => {
-    btn.addEventListener("click", () => deleteUser(Number(btn.dataset.delUser)));
+    btn.addEventListener("click", () =>
+      deleteUser(Number(btn.dataset.delUser)),
+    );
   });
-  renderPagination("usersPagination", state.users.page, users.length, loadUsers, (p) => { state.users.page = p; });
+  renderPagination(
+    "usersPagination",
+    state.users.page,
+    users.length,
+    loadUsers,
+    (p) => {
+      state.users.page = p;
+    },
+  );
 }
 
 function openUserModal(uid) {
@@ -370,7 +389,9 @@ function deleteUser(uid) {
 async function loadMovies() {
   adminTableState("moviesBody", 7, { loading: true });
   try {
-    const data = await api(`/api/admin/movies?page=${state.movies.page}&size=${PAGE_SIZE}`);
+    const data = await api(
+      `/api/admin/movies?page=${state.movies.page}&size=${PAGE_SIZE}`,
+    );
     state.movies.data = data;
     renderMovies(data);
   } catch (err) {
@@ -384,7 +405,15 @@ function renderMovies(movies) {
     empty: movies.length ? null : "영화가 없습니다.",
   });
   if (!movies.length) {
-    renderPagination("moviesPagination", state.movies.page, 0, loadMovies, (p) => { state.movies.page = p; });
+    renderPagination(
+      "moviesPagination",
+      state.movies.page,
+      0,
+      loadMovies,
+      (p) => {
+        state.movies.page = p;
+      },
+    );
     return;
   }
   const body = document.getElementById("moviesBody");
@@ -409,12 +438,24 @@ function renderMovies(movies) {
     .join("");
 
   body.querySelectorAll("[data-edit-movie]").forEach((btn) => {
-    btn.addEventListener("click", () => openMovieModal(Number(btn.dataset.editMovie)));
+    btn.addEventListener("click", () =>
+      openMovieModal(Number(btn.dataset.editMovie)),
+    );
   });
   body.querySelectorAll("[data-del-movie]").forEach((btn) => {
-    btn.addEventListener("click", () => deleteMovie(Number(btn.dataset.delMovie)));
+    btn.addEventListener("click", () =>
+      deleteMovie(Number(btn.dataset.delMovie)),
+    );
   });
-  renderPagination("moviesPagination", state.movies.page, movies.length, loadMovies, (p) => { state.movies.page = p; });
+  renderPagination(
+    "moviesPagination",
+    state.movies.page,
+    movies.length,
+    loadMovies,
+    (p) => {
+      state.movies.page = p;
+    },
+  );
 }
 
 document.getElementById("openMovieModal").addEventListener("click", () => {
@@ -520,7 +561,9 @@ document.getElementById("tmdbForm").addEventListener("submit", async (e) => {
 async function loadReviews() {
   adminTableState("reviewsBody", 8, { loading: true });
   try {
-    const data = await api(`/api/admin/reviews?page=${state.reviews.page}&size=${PAGE_SIZE}`);
+    const data = await api(
+      `/api/admin/reviews?page=${state.reviews.page}&size=${PAGE_SIZE}`,
+    );
     state.reviews.data = data;
     renderReviews(data);
   } catch (err) {
@@ -534,7 +577,15 @@ function renderReviews(reviews) {
     empty: reviews.length ? null : "리뷰가 없습니다.",
   });
   if (!reviews.length) {
-    renderPagination("reviewsPagination", state.reviews.page, 0, loadReviews, (p) => { state.reviews.page = p; });
+    renderPagination(
+      "reviewsPagination",
+      state.reviews.page,
+      0,
+      loadReviews,
+      (p) => {
+        state.reviews.page = p;
+      },
+    );
     return;
   }
   const body = document.getElementById("reviewsBody");
@@ -557,9 +608,19 @@ function renderReviews(reviews) {
     .join("");
 
   body.querySelectorAll("[data-del-review]").forEach((btn) => {
-    btn.addEventListener("click", () => deleteReview(Number(btn.dataset.delReview)));
+    btn.addEventListener("click", () =>
+      deleteReview(Number(btn.dataset.delReview)),
+    );
   });
-  renderPagination("reviewsPagination", state.reviews.page, reviews.length, loadReviews, (p) => { state.reviews.page = p; });
+  renderPagination(
+    "reviewsPagination",
+    state.reviews.page,
+    reviews.length,
+    loadReviews,
+    (p) => {
+      state.reviews.page = p;
+    },
+  );
 }
 
 function renderPagination(containerId, page, dataLength, loader, setPage) {
